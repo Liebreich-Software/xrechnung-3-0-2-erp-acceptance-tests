@@ -1,0 +1,169 @@
+{
+  "suite": "xrechnung-3-0-2-erp-acceptance-tests",
+  "version": "1.0.0",
+  "standard": "XRechnung 3.0.2 / EN 16931-1 / ZUGFeRD 2.3 (Factur-X 1.0 EN 16931)",
+  "validatorReference": "Open-Source-KoSIT-Validator v1.6.3 / XRechnung 3.0.2 (Konfiguration 2026-08-31) — unabhängiger privater Anbieter",
+  "cases": [
+    {
+      "id": "01_br_de_1",
+      "rule": "BR-DE-1",
+      "businessTerm": "BG-16 / BT-81",
+      "format": "UBL 2.1",
+      "kind": "xml",
+      "invalidFile": "cases/01_br_de_1/invalid.xml",
+      "validFile": "cases/01_br_de_1/valid.xml",
+      "diffFile": "cases/01_br_de_1/correction.diff",
+      "expected": {
+        "invalidMode": "error",
+        "invalidErrors": ["BR-DE-1"],
+        "invalidWarnings": []
+      },
+      "notes": "Isolierter Fehler: Zahlungsanweisungen BG-16 (<cac:PaymentMeans>) fehlen vollständig."
+    },
+    {
+      "id": "02_br_de_2",
+      "rule": "BR-DE-2",
+      "businessTerm": "BG-6",
+      "format": "UBL 2.1",
+      "kind": "xml",
+      "invalidFile": "cases/02_br_de_2/invalid.xml",
+      "validFile": "cases/02_br_de_2/valid.xml",
+      "diffFile": "cases/02_br_de_2/correction.diff",
+      "expected": {
+        "invalidMode": "error",
+        "invalidErrors": ["BR-DE-2"],
+        "invalidWarnings": []
+      },
+      "notes": "Isolierter Fehler: Verkäufer-Kontaktgruppe BG-6 (<cac:Contact>) fehlt vollständig."
+    },
+    {
+      "id": "03_br_de_15",
+      "rule": "BR-DE-15",
+      "businessTerm": "BT-10",
+      "format": "UBL 2.1",
+      "kind": "xml",
+      "invalidFile": "cases/03_br_de_15/invalid.xml",
+      "validFile": "cases/03_br_de_15/valid.xml",
+      "diffFile": "cases/03_br_de_15/correction.diff",
+      "expected": {
+        "invalidMode": "error",
+        "invalidErrors": ["BR-DE-15"],
+        "invalidWarnings": []
+      },
+      "notes": "Isolierter Fehler: Käuferreferenz / Leitweg-ID BT-10 (<cbc:BuyerReference>) fehlt in UBL."
+    },
+    {
+      "id": "04_br_de_17",
+      "rule": "BR-DE-17",
+      "businessTerm": "BT-3",
+      "format": "UBL 2.1",
+      "kind": "xml",
+      "invalidFile": "cases/04_br_de_17/invalid.xml",
+      "validFile": "cases/04_br_de_17/valid.xml",
+      "diffFile": "cases/04_br_de_17/correction.diff",
+      "expected": {
+        "invalidMode": "warning_strict_reject",
+        "invalidErrors": [],
+        "invalidWarnings": ["BR-DE-17"]
+      },
+      "notes": "Empirisch im KoSIT-Validator v1.6.3 (XRechnung 3.0.2): InvoiceTypeCode=82 löst BR-DE-17 isoliert als flag='warning' aus (HTTP 200 mit Warnung; strenge CI-/Portal-Gates mit --fail-on-warning lehnen ab). valid.xml (380) hat 0 Fehler und 0 Warnungen."
+    },
+    {
+      "id": "05_br_de_21",
+      "rule": "BR-DE-21",
+      "businessTerm": "BT-24",
+      "format": "UBL 2.1",
+      "kind": "xml",
+      "invalidFile": "cases/05_br_de_21/invalid.xml",
+      "validFile": "cases/05_br_de_21/valid.xml",
+      "diffFile": "cases/05_br_de_21/correction.diff",
+      "expected": {
+        "invalidMode": "no_scenario_or_rule",
+        "invalidErrors": ["BR-DE-21"],
+        "invalidWarnings": []
+      },
+      "notes": "Empirisch im KoSIT-Validator v1.6.3 (XRechnung 3.0.2): CustomizationID '...xrechnung_3.0.2' scheitert bereits am exakten scenarios.xml-Matching (HTTP 406 REJECTED, scenarioMatched=false / noScenarioMatched). Pre-Flight-/Schematron-Prüfer melden BR-DE-21. valid.xml ('...xrechnung_3.0') wird HTTP 200 ACCEPTED."
+    },
+    {
+      "id": "06_br_co_10",
+      "rule": "BR-CO-10",
+      "businessTerm": "BT-106 / BT-131",
+      "format": "UBL 2.1",
+      "kind": "xml",
+      "invalidFile": "cases/06_br_co_10/invalid.xml",
+      "validFile": "cases/06_br_co_10/valid.xml",
+      "diffFile": "cases/06_br_co_10/correction.diff",
+      "expected": {
+        "invalidMode": "error",
+        "invalidErrors": ["BR-CO-10"],
+        "invalidWarnings": []
+      },
+      "notes": "Isolierter Fehler: Summe der Positionsbeträge BT-131 (199.99) stimmt nicht mit BT-106 (200.00) überein."
+    },
+    {
+      "id": "07_br_co_15",
+      "rule": "BR-CO-15",
+      "businessTerm": "BT-112",
+      "format": "UBL 2.1",
+      "kind": "xml",
+      "invalidFile": "cases/07_br_co_15/invalid.xml",
+      "validFile": "cases/07_br_co_15/valid.xml",
+      "diffFile": "cases/07_br_co_15/correction.diff",
+      "expected": {
+        "invalidMode": "error",
+        "invalidErrors": ["BR-CO-15"],
+        "invalidWarnings": []
+      },
+      "notes": "Isolierter Fehler: Bruttogesamtbetrag BT-112 (238.01) != BT-109 (200.00) + BT-110 (38.00)."
+    },
+    {
+      "id": "08_peppol_en16931_r008",
+      "rule": "PEPPOL-EN16931-R008",
+      "businessTerm": "XML-Struktur",
+      "format": "UBL 2.1",
+      "kind": "xml",
+      "invalidFile": "cases/08_peppol_en16931_r008/invalid.xml",
+      "validFile": "cases/08_peppol_en16931_r008/valid.xml",
+      "diffFile": "cases/08_peppol_en16931_r008/correction.diff",
+      "expected": {
+        "invalidMode": "error",
+        "invalidErrors": ["PEPPOL-EN16931-R008"],
+        "invalidWarnings": []
+      },
+      "notes": "Isolierter Fehler: Leeres XML-Element <cbc:AdditionalStreetName/> verletzt PEPPOL-EN16931-R008."
+    },
+    {
+      "id": "09_bt_10_cii",
+      "rule": "BR-DE-15",
+      "businessTerm": "BT-10 (CII)",
+      "format": "UN/CEFACT CII",
+      "kind": "xml",
+      "invalidFile": "cases/09_bt_10_cii/invalid.xml",
+      "validFile": "cases/09_bt_10_cii/valid.xml",
+      "diffFile": "cases/09_bt_10_cii/correction.diff",
+      "expected": {
+        "invalidMode": "error",
+        "invalidErrors": ["BR-DE-15"],
+        "invalidWarnings": []
+      },
+      "notes": "Isolierter Fehler in UN/CEFACT CII: <ram:BuyerReference> (BT-10) fehlt."
+    },
+    {
+      "id": "10_zugferd_pdfa3",
+      "rule": "KIT-PDFA3-AFREL",
+      "businessTerm": "PDF/A-3 /AFRelationship",
+      "format": "ZUGFeRD 2.3 / PDF/A-3b",
+      "kind": "pdfa3",
+      "invalidFile": "cases/10_zugferd_pdfa3/invalid.pdf",
+      "validFile": "cases/10_zugferd_pdfa3/valid.pdf",
+      "embeddedXmlFile": "cases/10_zugferd_pdfa3/embedded.xml",
+      "diffFile": "cases/10_zugferd_pdfa3/correction.diff",
+      "expected": {
+        "invalidMode": "pdfa3_error",
+        "invalidErrors": ["KIT-PDFA3-AFREL"],
+        "invalidWarnings": []
+      },
+      "notes": "Isolierter PDF/A-3 Container-Fehler: /AFRelationship fehlt in invalid.pdf, während embedded factur-x.xml in beiden PDFs byte-identisch ist und im KoSIT-Validator (EN16931 CII) HTTP 200 ACCEPTED besteht."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+--- a/invalid.xml
++++ b/valid.xml
+@@ -80,8 +80,8 @@
+   <cac:LegalMonetaryTotal>
+     <cbc:LineExtensionAmount currencyID="EUR">200.00</cbc:LineExtensionAmount>
+     <cbc:TaxExclusiveAmount currencyID="EUR">200.00</cbc:TaxExclusiveAmount>
+-    <cbc:TaxInclusiveAmount currencyID="EUR">238.01</cbc:TaxInclusiveAmount>
+-    <cbc:PayableAmount currencyID="EUR">238.01</cbc:PayableAmount>
++    <cbc:TaxInclusiveAmount currencyID="EUR">238.00</cbc:TaxInclusiveAmount>
++    <cbc:PayableAmount currencyID="EUR">238.00</cbc:PayableAmount>
+   </cac:LegalMonetaryTotal>
+   <cac:InvoiceLine>
+     <cbc:ID>1</cbc:ID>

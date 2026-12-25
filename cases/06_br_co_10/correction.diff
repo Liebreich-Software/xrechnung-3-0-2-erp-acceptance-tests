@@ -1,0 +1,11 @@
+--- a/invalid.xml
++++ b/valid.xml
+@@ -86,7 +86,7 @@
+   <cac:InvoiceLine>
+     <cbc:ID>1</cbc:ID>
+     <cbc:InvoicedQuantity unitCode="H87">2</cbc:InvoicedQuantity>
+-    <cbc:LineExtensionAmount currencyID="EUR">199.99</cbc:LineExtensionAmount>
++    <cbc:LineExtensionAmount currencyID="EUR">200.00</cbc:LineExtensionAmount>
+     <cac:Item>
+       <cbc:Name>Synthetischer Wartungsartikel</cbc:Name>
+       <cac:ClassifiedTaxCategory>

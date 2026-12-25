@@ -1,0 +1,17 @@
+Suite:   xrechnung-3-0-2-erp-acceptance-tests v1.0.0
+Engine:  kosit
+Status:  PASS (10/10 PASS, 0 FAIL)
+------------------------------------------------------------------------------------------------
+CASE                     | STATUS | INVALID RESULT                       | VALID RESULT
+------------------------------------------------------------------------------------------------
+01_br_de_1               | PASS   | HTTP 406 reject err=['BR-DE-1'] warn=[] | HTTP 200 accept err=[] warn=[]
+02_br_de_2               | PASS   | HTTP 406 reject err=['BR-DE-2'] warn=[] | HTTP 200 accept err=[] warn=[]
+03_br_de_15              | PASS   | HTTP 406 reject err=['BR-DE-15'] warn=[] | HTTP 200 accept err=[] warn=[]
+04_br_de_17              | PASS   | HTTP 200 accept err=[] warn=['BR-DE-17'] | HTTP 200 accept err=[] warn=[]
+05_br_de_21              | PASS   | HTTP 406 reject err=[] warn=[]       | HTTP 200 accept err=[] warn=[]
+06_br_co_10              | PASS   | HTTP 406 reject err=['BR-CO-10'] warn=[] | HTTP 200 accept err=[] warn=[]
+07_br_co_15              | PASS   | HTTP 406 reject err=['BR-CO-15'] warn=[] | HTTP 200 accept err=[] warn=[]
+08_peppol_en16931_r008   | PASS   | HTTP 406 reject err=['PEPPOL-EN16931-R008'] warn=[] | HTTP 200 accept err=[] warn=[]
+09_bt_10_cii             | PASS   | HTTP 406 reject err=['BR-DE-15'] warn=[] | HTTP 200 accept err=[] warn=[]
+10_zugferd_pdfa3         | PASS   | accepted=False err=['KIT-PDFA3-AFREL'] af=NONE | accepted=True af=/Alternative xml=HTTP 200 accept
+------------------------------------------------------------------------------------------------

@@ -1,0 +1,15 @@
+Dual License — xrechnung-3-0-2-erp-acceptance-tests
+===================================================
+
+This repository uses two licenses so you can attach test fixtures and ticket
+templates anywhere without attribution friction while keeping runner code
+cleanly licensed:
+
+1. Test fixtures, synthetic XML/PDF files, unified diffs, documentation, and
+   SUPPORT_TICKET_TEMPLATE.md (`cases/`, `fixtures/`, `docs/`, `README.md`,
+   `SUPPORT_TICKET_TEMPLATE.md`, `expected-results.json`, `toolchain.lock.json`):
+   -> Creative Commons Zero v1.0 Universal (CC0-1.0), see `LICENSES/CC0-1.0.txt`.
+
+2. Runner, adapters, verification scripts, and CI workflows (`run-tests.sh`,
+   `scripts/`, `.github/`):
+   -> MIT License, see `LICENSES/MIT.txt`.

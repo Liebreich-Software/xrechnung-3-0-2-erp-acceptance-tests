@@ -1,0 +1,11 @@
+--- a/invalid.xml
++++ b/valid.xml
+@@ -7,7 +7,7 @@
+   <cbc:ID>SYN-2026-0001</cbc:ID>
+   <cbc:IssueDate>2026-12-25</cbc:IssueDate>
+   <cbc:DueDate>2027-01-24</cbc:DueDate>
+-  <cbc:InvoiceTypeCode>82</cbc:InvoiceTypeCode>
++  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+   <cbc:Note>SYNTHETISCHE TESTDATEN - KEINE ECHTE RECHNUNG</cbc:Note>
+   <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+   <cbc:BuyerReference>0000-00000-98</cbc:BuyerReference>

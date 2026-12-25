@@ -1,0 +1,303 @@
+{
+  "suite": "xrechnung-3-0-2-erp-acceptance-tests",
+  "version": "1.0.0",
+  "engineMode": "kosit",
+  "generatedAtUtc": "2026-12-25T16:57:59Z",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "status": "PASS",
+  "cases": [
+    {
+      "id": "01_br_de_1",
+      "rule": "BR-DE-1",
+      "format": "UBL 2.1",
+      "status": "PASS",
+      "engine": "kosit",
+      "invalid": {
+        "file": "cases/01_br_de_1/invalid.xml",
+        "httpStatus": 406,
+        "recommendation": "reject",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (UBL Invoice)",
+        "errors": [
+          "BR-DE-1"
+        ],
+        "warnings": [],
+        "strictGateVerdict": "REJECTED"
+      },
+      "valid": {
+        "file": "cases/01_br_de_1/valid.xml",
+        "httpStatus": 200,
+        "recommendation": "accept",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (UBL Invoice)",
+        "errors": [],
+        "warnings": []
+      },
+      "failures": []
+    },
+    {
+      "id": "02_br_de_2",
+      "rule": "BR-DE-2",
+      "format": "UBL 2.1",
+      "status": "PASS",
+      "engine": "kosit",
+      "invalid": {
+        "file": "cases/02_br_de_2/invalid.xml",
+        "httpStatus": 406,
+        "recommendation": "reject",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (UBL Invoice)",
+        "errors": [
+          "BR-DE-2"
+        ],
+        "warnings": [],
+        "strictGateVerdict": "REJECTED"
+      },
+      "valid": {
+        "file": "cases/02_br_de_2/valid.xml",
+        "httpStatus": 200,
+        "recommendation": "accept",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (UBL Invoice)",
+        "errors": [],
+        "warnings": []
+      },
+      "failures": []
+    },
+    {
+      "id": "03_br_de_15",
+      "rule": "BR-DE-15",
+      "format": "UBL 2.1",
+      "status": "PASS",
+      "engine": "kosit",
+      "invalid": {
+        "file": "cases/03_br_de_15/invalid.xml",
+        "httpStatus": 406,
+        "recommendation": "reject",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (UBL Invoice)",
+        "errors": [
+          "BR-DE-15"
+        ],
+        "warnings": [],
+        "strictGateVerdict": "REJECTED"
+      },
+      "valid": {
+        "file": "cases/03_br_de_15/valid.xml",
+        "httpStatus": 200,
+        "recommendation": "accept",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (UBL Invoice)",
+        "errors": [],
+        "warnings": []
+      },
+      "failures": []
+    },
+    {
+      "id": "04_br_de_17",
+      "rule": "BR-DE-17",
+      "format": "UBL 2.1",
+      "status": "PASS",
+      "engine": "kosit",
+      "invalid": {
+        "file": "cases/04_br_de_17/invalid.xml",
+        "httpStatus": 200,
+        "recommendation": "accept",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (UBL Invoice)",
+        "errors": [],
+        "warnings": [
+          "BR-DE-17"
+        ],
+        "strictGateVerdict": "REJECTED"
+      },
+      "valid": {
+        "file": "cases/04_br_de_17/valid.xml",
+        "httpStatus": 200,
+        "recommendation": "accept",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (UBL Invoice)",
+        "errors": [],
+        "warnings": []
+      },
+      "failures": []
+    },
+    {
+      "id": "05_br_de_21",
+      "rule": "BR-DE-21",
+      "format": "UBL 2.1",
+      "status": "PASS",
+      "engine": "kosit",
+      "invalid": {
+        "file": "cases/05_br_de_21/invalid.xml",
+        "httpStatus": 406,
+        "recommendation": "reject",
+        "scenarioMatched": false,
+        "scenarioName": "",
+        "errors": [],
+        "warnings": [],
+        "strictGateVerdict": "REJECTED"
+      },
+      "valid": {
+        "file": "cases/05_br_de_21/valid.xml",
+        "httpStatus": 200,
+        "recommendation": "accept",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (UBL Invoice)",
+        "errors": [],
+        "warnings": []
+      },
+      "failures": []
+    },
+    {
+      "id": "06_br_co_10",
+      "rule": "BR-CO-10",
+      "format": "UBL 2.1",
+      "status": "PASS",
+      "engine": "kosit",
+      "invalid": {
+        "file": "cases/06_br_co_10/invalid.xml",
+        "httpStatus": 406,
+        "recommendation": "reject",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (UBL Invoice)",
+        "errors": [
+          "BR-CO-10"
+        ],
+        "warnings": [],
+        "strictGateVerdict": "REJECTED"
+      },
+      "valid": {
+        "file": "cases/06_br_co_10/valid.xml",
+        "httpStatus": 200,
+        "recommendation": "accept",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (UBL Invoice)",
+        "errors": [],
+        "warnings": []
+      },
+      "failures": []
+    },
+    {
+      "id": "07_br_co_15",
+      "rule": "BR-CO-15",
+      "format": "UBL 2.1",
+      "status": "PASS",
+      "engine": "kosit",
+      "invalid": {
+        "file": "cases/07_br_co_15/invalid.xml",
+        "httpStatus": 406,
+        "recommendation": "reject",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (UBL Invoice)",
+        "errors": [
+          "BR-CO-15"
+        ],
+        "warnings": [],
+        "strictGateVerdict": "REJECTED"
+      },
+      "valid": {
+        "file": "cases/07_br_co_15/valid.xml",
+        "httpStatus": 200,
+        "recommendation": "accept",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (UBL Invoice)",
+        "errors": [],
+        "warnings": []
+      },
+      "failures": []
+    },
+    {
+      "id": "08_peppol_en16931_r008",
+      "rule": "PEPPOL-EN16931-R008",
+      "format": "UBL 2.1",
+      "status": "PASS",
+      "engine": "kosit",
+      "invalid": {
+        "file": "cases/08_peppol_en16931_r008/invalid.xml",
+        "httpStatus": 406,
+        "recommendation": "reject",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (UBL Invoice)",
+        "errors": [
+          "PEPPOL-EN16931-R008"
+        ],
+        "warnings": [],
+        "strictGateVerdict": "REJECTED"
+      },
+      "valid": {
+        "file": "cases/08_peppol_en16931_r008/valid.xml",
+        "httpStatus": 200,
+        "recommendation": "accept",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (UBL Invoice)",
+        "errors": [],
+        "warnings": []
+      },
+      "failures": []
+    },
+    {
+      "id": "09_bt_10_cii",
+      "rule": "BR-DE-15",
+      "format": "UN/CEFACT CII",
+      "status": "PASS",
+      "engine": "kosit",
+      "invalid": {
+        "file": "cases/09_bt_10_cii/invalid.xml",
+        "httpStatus": 406,
+        "recommendation": "reject",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (CII)",
+        "errors": [
+          "BR-DE-15"
+        ],
+        "warnings": [],
+        "strictGateVerdict": "REJECTED"
+      },
+      "valid": {
+        "file": "cases/09_bt_10_cii/valid.xml",
+        "httpStatus": 200,
+        "recommendation": "accept",
+        "scenarioMatched": true,
+        "scenarioName": "EN16931 XRechnung (CII)",
+        "errors": [],
+        "warnings": []
+      },
+      "failures": []
+    },
+    {
+      "id": "10_zugferd_pdfa3",
+      "rule": "KIT-PDFA3-AFREL",
+      "format": "ZUGFeRD 2.3 / PDF/A-3b",
+      "status": "PASS",
+      "engine": "builtin-pdfa3-struct + kosit",
+      "invalid": {
+        "file": "cases/10_zugferd_pdfa3/invalid.pdf",
+        "accepted": false,
+        "errors": [
+          "KIT-PDFA3-AFREL"
+        ],
+        "afRelationship": "",
+        "embeddedXmlSha256": "cf614de2d51f6a6a19c45c7cd3c3724c9e6a607b6bf55bc1bf59229f463f83dc"
+      },
+      "valid": {
+        "file": "cases/10_zugferd_pdfa3/valid.pdf",
+        "accepted": true,
+        "errors": [],
+        "afRelationship": "/Alternative",
+        "embeddedXmlSha256": "cf614de2d51f6a6a19c45c7cd3c3724c9e6a607b6bf55bc1bf59229f463f83dc"
+      },
+      "embeddedXml": {
+        "file": "cases/10_zugferd_pdfa3/embedded.xml",
+        "httpStatus": 200,
+        "recommendation": "accept",
+        "scenarioName": "EN16931 (CII)",
+        "errors": [],
+        "warnings": []
+      },
+      "failures": []
+    }
+  ]
+}

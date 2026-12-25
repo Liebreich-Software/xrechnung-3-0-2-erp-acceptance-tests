@@ -1,0 +1,10 @@
+--- a/invalid.xml
++++ b/valid.xml
+@@ -49,6 +49,7 @@
+       </ram:SpecifiedLineTradeSettlement>
+     </ram:IncludedSupplyChainTradeLineItem>
+     <ram:ApplicableHeaderTradeAgreement>
++      <ram:BuyerReference>0000-00000-98</ram:BuyerReference>
+       <ram:SellerTradeParty>
+         <ram:Name>Musterwerk GmbH (Synthetischer Testdatensatz)</ram:Name>
+         <ram:DefinedTradeContact>

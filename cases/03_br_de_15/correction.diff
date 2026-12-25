@@ -1,0 +1,10 @@
+--- a/invalid.xml
++++ b/valid.xml
+@@ -10,6 +10,7 @@
+   <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+   <cbc:Note>SYNTHETISCHE TESTDATEN - KEINE ECHTE RECHNUNG</cbc:Note>
+   <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
++  <cbc:BuyerReference>0000-00000-98</cbc:BuyerReference>
+   <cac:AccountingSupplierParty>
+     <cac:Party>
+       <cbc:EndpointID schemeID="EM">rechnung@musterwerk.invalid</cbc:EndpointID>

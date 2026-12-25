@@ -1,0 +1,9 @@
+--- a/source/invalid-filespec.txt
++++ b/source/valid-filespec.txt
+@@ -3,5 +3,6 @@
+   /F (factur-x.xml)
+   /UF (factur-x.xml)
+   /Desc (Factur-X / ZUGFeRD 2.3 EN 16931 XML Invoice)
++  /AFRelationship /Alternative
+   /EF << /F 5 0 R /UF 5 0 R >>
+ >>

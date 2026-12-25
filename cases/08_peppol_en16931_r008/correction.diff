@@ -1,0 +1,10 @@
+--- a/invalid.xml
++++ b/valid.xml
+@@ -16,7 +16,6 @@
+       <cbc:EndpointID schemeID="EM">rechnung@musterwerk.invalid</cbc:EndpointID>
+       <cac:PostalAddress>
+         <cbc:StreetName>Testweg 1</cbc:StreetName>
+-        <cbc:AdditionalStreetName/>
+         <cbc:CityName>Musterstadt</cbc:CityName>
+         <cbc:PostalZone>10115</cbc:PostalZone>
+         <cac:Country>

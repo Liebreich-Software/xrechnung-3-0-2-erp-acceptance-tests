@@ -1,0 +1,15 @@
+--- a/invalid.xml
++++ b/valid.xml
+@@ -54,6 +54,12 @@
+       </cac:PartyLegalEntity>
+     </cac:Party>
+   </cac:AccountingCustomerParty>
++  <cac:PaymentMeans>
++    <cbc:PaymentMeansCode>58</cbc:PaymentMeansCode>
++    <cac:PayeeFinancialAccount>
++      <cbc:ID>DE36000000000000000000</cbc:ID>
++    </cac:PayeeFinancialAccount>
++  </cac:PaymentMeans>
+   <cac:PaymentTerms>
+     <cbc:Note>Zahlbar innerhalb von 30 Tagen ohne Abzug.</cbc:Note>
+   </cac:PaymentTerms>
