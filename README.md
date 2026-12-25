@@ -89,7 +89,7 @@ Wenn Sie diese 10 Referenzfälle auf **bis zu 5 eigene anonymisierte ERP-Exportd
 ## Production CI Gate & 2027 E-Invoicing Resources
 
 - **Zero-Storage CI-Regressions-Gate (`<= 16 KB` Metadaten, `0` XML-Uploads):** [E-Rechnung Release Gate (`99 €` / `199 €` / Monat, Endpreis gemäß § 19 UStG)](https://liebreichsoftware.com/de/e-rechnung-release-gate/)
-- **Kostenloser Browser-Validator & KoSIT-Prüfbericht (Open-Source-KoSIT-Validator):** [XRechnung- & ZUGFeRD-Prüfer (`19 €` Endpreis gemäß § 19 UStG)](https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/)
+- **Kostenloser Online-Web-Validator (Server-RAM DE, 0 Disk-Speicherung) & KoSIT-Prüfbericht (Open-Source-KoSIT-Validator):** [XRechnung- & ZUGFeRD-Prüfer (`19 €` Endpreis gemäß § 19 UStG)](https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/)
 - **Abgelehnte 2027-ERP-Exporte (`48h` XRechnung-/ZUGFeRD-Fix):** [Germany E-Invoicing 2027 XRechnung Fix (EN)](https://liebreichsoftware.com/en/germany-einvoicing-2027-xrechnung-fix/)
 - **ERP-Systemhäuser & Integratoren:** [Liebreich ERP-Partnerprogramm](https://liebreichsoftware.com/partner/#erp-partner)
 
@@ -97,7 +97,7 @@ Wenn Sie diese 10 Referenzfälle auf **bis zu 5 eigene anonymisierte ERP-Exportd
 
 ## Weiterführende Ressourcen (optional)
 
-- **Kostenloser Browser-RAM Pre-Flight-Validator & Fehler-Referenz (0 Datenspeicherung):** https://liebreichsoftware.com/tools/de/xrechnung-fehler/
+- **Kostenloser Client-Side Browser-Validator (0 Upload):** https://liebreichsoftware.com/tools/de/xrechnung-zugferd-validator/ · **Fehlercode-Referenz:** https://liebreichsoftware.com/tools/de/xrechnung-fehler/
 - **Werbefreies 1-Seiten-Mandanten-Merkblatt (A4 / PDF für Steuerkanzleien, 0 Preise):** https://liebreichsoftware.com/de/mandanten-merkblatt-erechnung-2027/
 - **KoSIT-Validator-Prüfbericht (XRechnung 3.0.2, 3 Prüfläufe im RAM, 19 € Endpreis gemäß § 19 UStG):** https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/#kosit-pro-panel
 - **E-Rechnungs-Regressionstest für ERP-Exporter (bis zu 5 anonymisierte Exportdateien + CI-Pipeline, 390 € Endpreis · Kauf auf Rechnung · heute 0 € fällig, gemäß § 19 UStG):** https://liebreichsoftware.com/de/erp-erechnung-regressionstest/
