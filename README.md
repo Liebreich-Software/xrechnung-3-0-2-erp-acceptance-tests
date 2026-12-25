@@ -78,9 +78,18 @@ Details zu Offline-Installation, Pinned-Hashes und CI-Integration stehen in:
 
 ---
 
+## Optional für ERP-Systemhäuser & Agenturen: Mandanten-Regressionstest
+
+Wenn Sie diese 10 Referenzfälle auf **bis zu 5 eigene anonymisierte ERP-Exportdateien** (XRechnung UBL/CII oder ZUGFeRD-PDF) übertragen möchten — inklusive Fehlercluster-Analyse gegen den Open-Source-KoSIT-Validator v1.6.3 (XRechnung 3.0.2), korrigierter Referenz-XMLs (`0` Fehler, SHA-256-Hash) und einer direkt eincheckbaren Zero-Egress-CI-Check-Datei ohne System- oder Quellcode-Zugang (48h-Abnahme-Garantie, `390 € Endpreis · Kauf auf Rechnung · heute 0 € fällig` gemäß § 19 UStG):
+
+→ [ERP-E-Rechnungs-Regressionstest ansehen](https://liebreichsoftware.com/de/erp-erechnung-regressionstest/)
+
+---
+
 ## Weiterführende Ressourcen (optional)
 
-- **Kostenloser Browser-RAM Pre-Flight-Validator (0 Bytes Upload):** https://liebreichsoftware.com/tools/de/xrechnung-fehler/
+- **Kostenloser Browser-RAM Pre-Flight-Validator & Fehler-Referenz (0 Datenspeicherung):** https://liebreichsoftware.com/tools/de/xrechnung-fehler/
+- **Werbefreies 1-Seiten-Mandanten-Merkblatt (A4 / PDF für Steuerkanzleien, 0 Preise):** https://liebreichsoftware.com/de/mandanten-merkblatt-erechnung-2027/
 - **KoSIT-Validator-Prüfbericht (XRechnung 3.0.2, 3 Prüfläufe im RAM, 19 € Endpreis gemäß § 19 UStG):** https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/#kosit-pro-panel
-- **E-Rechnungs-Regressionstest für ERP-Exporter (bis 5 anonymisierte Exportdateien + CI-Pipeline, 390 € Endpreis gemäß § 19 UStG):** https://liebreichsoftware.com/de/erp-erechnung-regressionstest/
-- **48h Musterbeleg-Fix (1 anonymisierter Beleg auf 0 KoSIT-Fehler, 390 € Endpreis gemäß § 19 UStG):** https://liebreichsoftware.com/de/e-rechnung-48h-fix/
+- **E-Rechnungs-Regressionstest für ERP-Exporter (bis zu 5 anonymisierte Exportdateien + CI-Pipeline, 390 € Endpreis · Kauf auf Rechnung · heute 0 € fällig, gemäß § 19 UStG):** https://liebreichsoftware.com/de/erp-erechnung-regressionstest/
+- **48h Musterbeleg-Fix & CI-Check (bis zu 5 anonymisierte Dateien auf 0 KoSIT-Fehler mit 48h-Abnahme-Garantie, 390 € Endpreis gemäß § 19 UStG):** https://liebreichsoftware.com/de/e-rechnung-48h-fix/
