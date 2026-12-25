@@ -64,7 +64,7 @@ Details zu Offline-Installation, Pinned-Hashes und CI-Integration stehen in:
 
 ```yaml
 - name: Validate exported XRechnung / ZUGFeRD invoices
-  uses: Liebreich-Software/xrechnung-en16931-action@v1.1.0
+  uses: Liebreich-Software/xrechnung-en16931-action@v1.2.0
   with:
     files: "exports/**/*.xml"
 ```
@@ -89,7 +89,8 @@ Wenn Sie diese 10 Referenzfälle auf **bis zu 5 eigene anonymisierte ERP-Exportd
 ## Production CI Gate & 2027 E-Invoicing Resources
 
 - **Zero-Storage CI-Regressions-Gate (`<= 16 KB` Metadaten, `0` XML-Uploads):** [E-Rechnung Release Gate (`99 €` / `199 €` / Monat, Endpreis gemäß § 19 UStG)](https://liebreichsoftware.com/de/e-rechnung-release-gate/)
-- **Kostenloser Online-Web-Validator (Server-RAM DE, 0 Disk-Speicherung) & KoSIT-Prüfbericht (Open-Source-KoSIT-Validator):** [XRechnung- & ZUGFeRD-Prüfer (`19 €` Endpreis gemäß § 19 UStG)](https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/)
+- **Kostenloser Online-Web-Validator (Server-RAM DE · bis 6 MB ZUGFeRD-PDF / 2 MB XML · 0 Disk-Speicherung) & KoSIT-Prüfbericht (Open-Source-KoSIT-Validator):** [XRechnung- & ZUGFeRD-Prüfer (`19 €` Endpreis gemäß § 19 UStG)](https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/)
+- **Technische Einzelfehler-Diagnose (ohne Originalrechnung · 0 Upload · `19 €` Endpreis gemäß § 19 UStG):** [Fehlercode-Diagnose starten](https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/#diagnose-ohne-rechnung)
 - **Abgelehnte 2027-ERP-Exporte (`48h` XRechnung-/ZUGFeRD-Fix):** [Germany E-Invoicing 2027 XRechnung Fix (EN)](https://liebreichsoftware.com/en/germany-einvoicing-2027-xrechnung-fix/)
 - **ERP-Systemhäuser & Integratoren:** [Liebreich ERP-Partnerprogramm](https://liebreichsoftware.com/partner/#erp-partner)
 
@@ -99,6 +100,7 @@ Wenn Sie diese 10 Referenzfälle auf **bis zu 5 eigene anonymisierte ERP-Exportd
 
 - **Kostenloser Client-Side Browser-Validator (0 Upload):** https://liebreichsoftware.com/tools/de/xrechnung-zugferd-validator/ · **Fehlercode-Referenz:** https://liebreichsoftware.com/tools/de/xrechnung-fehler/
 - **Werbefreies 1-Seiten-Mandanten-Merkblatt (A4 / PDF für Steuerkanzleien, 0 Preise):** https://liebreichsoftware.com/de/mandanten-merkblatt-erechnung-2027/
-- **KoSIT-Validator-Prüfbericht (XRechnung 3.0.2, 3 Prüfläufe im RAM, 19 € Endpreis gemäß § 19 UStG):** https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/#kosit-pro-panel
+- **KoSIT-Validator-Prüfbericht (XRechnung 3.0.2, 3 Prüfläufe im Server-RAM DE bis 6 MB PDF / 2 MB XML, 19 € Endpreis gemäß § 19 UStG):** https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/#kosit-pro-panel
+- **Technische Einzelfehler-Diagnose (ohne Originalrechnung, 0 Upload, 19 € Endpreis gemäß § 19 UStG):** https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/#diagnose-ohne-rechnung
 - **E-Rechnungs-Regressionstest für ERP-Exporter (bis zu 5 anonymisierte Exportdateien + CI-Pipeline, 390 € Endpreis · Kauf auf Rechnung · heute 0 € fällig, gemäß § 19 UStG):** https://liebreichsoftware.com/de/erp-erechnung-regressionstest/
 - **48h Musterbeleg-Fix & CI-Check (bis zu 5 anonymisierte Dateien auf 0 KoSIT-Fehler mit 48h-Abnahme-Garantie, 390 € Endpreis gemäß § 19 UStG):** https://liebreichsoftware.com/de/e-rechnung-48h-fix/
