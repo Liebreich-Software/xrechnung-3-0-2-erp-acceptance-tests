@@ -1,0 +1,11 @@
+--- a/invalid.xml
++++ b/valid.xml
+@@ -66,7 +66,7 @@
+   <cac:TaxTotal>
+     <cbc:TaxAmount currencyID="EUR">38.00</cbc:TaxAmount>
+     <cac:TaxSubtotal>
+-      <cbc:TaxableAmount currencyID="EUR">205.00</cbc:TaxableAmount>
++      <cbc:TaxableAmount currencyID="EUR">200.00</cbc:TaxableAmount>
+       <cbc:TaxAmount currencyID="EUR">38.00</cbc:TaxAmount>
+       <cac:TaxCategory>
+         <cbc:ID>S</cbc:ID>

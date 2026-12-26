@@ -1,0 +1,47 @@
+# GitHub Actions CI-Template: Odoo 18 — XRechnung 3.0.2 & EN 16931 Export-Gate
+#
+# Kopieren nach: .github/workflows/xrechnung-odoo18.yml
+# Hinweis: Nur anonymisierte/synthetische Testrechnungen (z. B. aus l10n_de_edi / account_edi_ubl_cii).
+# Typische Odoo-Prüfpunkte: BR-DE-2 (BG-6 Kontakt), BR-DE-15 (BT-10), PEPPOL-EN16931-R008 (leere Tags).
+name: Odoo 18 E-Rechnung CI Gate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tests/fixtures/einvoice/**"
+      - ".github/workflows/xrechnung-odoo18.yml"
+  pull_request:
+    paths:
+      - "tests/fixtures/einvoice/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-odoo18-exports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate anonymized Odoo 18 XRechnung / EN 16931 exports (offline, zero egress)
+        uses: Liebreich-Software/xrechnung-en16931-action@v1
+        with:
+          files: "tests/fixtures/einvoice/**/*.xml"
+          profile: "xrechnung-3.0"
+          fail-on-error: "true"
+          fail-on-warning: "false"
+          sarif-path: "odoo18-xrechnung-report.sarif"
+          report-path: "odoo18-xrechnung-report.json"
+
+      - name: Upload validation report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: odoo18-xrechnung-report
+          path: |
+            odoo18-xrechnung-report.json
+            odoo18-xrechnung-report.sarif
+          if-no-files-found: ignore
+          retention-days: 14

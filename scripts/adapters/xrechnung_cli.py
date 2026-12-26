@@ -91,6 +91,39 @@ def validate_xml_preflight(xml_path: Path) -> KositResult:
                 errors.append("BR-CO-10")
             if bt109 is not None and bt110 is not None and bt112 is not None and bt112 != (bt109 + bt110):
                 errors.append("BR-CO-15")
+
+        # VAT breakdown checks (BR-S-08, BR-CO-17, BR-S-09; EN 16931 < 1.00 EUR tolerance verified on KoSIT v1.6.3)
+        for sub in root.findall("./{*}TaxTotal/{*}TaxSubtotal"):
+            cat_id = (sub.findtext("./{*}TaxCategory/{*}ID") or "").strip()
+            rate = _dec(sub.findtext("./{*}TaxCategory/{*}Percent"))
+            taxable = _dec(sub.findtext("./{*}TaxableAmount"))
+            tax_amt = _dec(sub.findtext("./{*}TaxAmount"))
+            if cat_id == "S" and rate is not None and taxable is not None:
+                cat_line_sum = Decimal("0.00")
+                for line in root.findall("./{*}InvoiceLine"):
+                    l_cat = (line.findtext("./{*}Item/{*}ClassifiedTaxCategory/{*}ID") or "").strip()
+                    l_rate = _dec(line.findtext("./{*}Item/{*}ClassifiedTaxCategory/{*}Percent"))
+                    l_net = _dec(line.findtext("./{*}LineExtensionAmount"))
+                    if l_cat == "S" and l_rate == rate and l_net is not None:
+                        cat_line_sum += l_net
+                if abs(taxable - cat_line_sum) >= Decimal("1.00"):
+                    errors.append("BR-S-08")
+                if tax_amt is not None:
+                    expected_tax = (taxable * rate / Decimal("100")).quantize(Decimal("0.01"))
+                    if abs(tax_amt - expected_tax) >= Decimal("1.00"):
+                        errors.append("BR-CO-17")
+                        errors.append("BR-S-09")
+
+        # BR-DE-18: #SKONTO# grammar in PaymentTerms/Note (requires dot decimal & trailing newline)
+        import re as _re
+
+        skonto_re = _re.compile(
+            r"^(#SKONTO#TAGE=[0-9]+#PROZENT=[0-9]+(\.[0-9]{1,2})?#(BASISBETRAG=-?[0-9]+(\.[0-9]{1,2})?#)?\n)+$"
+        )
+        for note_el in root.findall("./{*}PaymentTerms/{*}Note"):
+            note_txt = note_el.text or ""
+            if "#SKONTO#" in note_txt and not skonto_re.match(note_txt):
+                errors.append("BR-DE-18")
     elif root_local == "CrossIndustryInvoice":
         spec = (root.findtext(".//{*}GuidelineSpecifiedDocumentContextParameter/{*}ID") or "").strip()
         is_xrechnung = "xrechnung" in spec

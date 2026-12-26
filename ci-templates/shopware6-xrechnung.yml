@@ -1,0 +1,51 @@
+# GitHub Actions CI-Template: Shopware 6 — XRechnung 3.0.2 & ZUGFeRD 2.3 Export-Gate
+#
+# Kopieren nach: .github/workflows/xrechnung-shopware6.yml
+# Hinweis: Nur anonymisierte/synthetische Testexporte einchecken — niemals echte Kundenrechnungen.
+# Dokumentation: https://github.com/Liebreich-Software/xrechnung-3-0-2-erp-acceptance-tests
+name: Shopware 6 E-Rechnung CI Gate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tests/einvoice/**"
+      - "exports/shopware/**"
+      - ".github/workflows/xrechnung-shopware6.yml"
+  pull_request:
+    paths:
+      - "tests/einvoice/**"
+      - "exports/shopware/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-shopware6-exports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate anonymized Shopware 6 XRechnung / ZUGFeRD exports (offline, zero egress)
+        uses: Liebreich-Software/xrechnung-en16931-action@v1
+        with:
+          files: |
+            tests/einvoice/**/*.xml
+            tests/einvoice/**/*.pdf
+          profile: "xrechnung-3.0"
+          fail-on-error: "true"
+          fail-on-warning: "false"
+          sarif-path: "shopware6-xrechnung-report.sarif"
+          report-path: "shopware6-xrechnung-report.json"
+
+      - name: Upload validation report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shopware6-xrechnung-report
+          path: |
+            shopware6-xrechnung-report.json
+            shopware6-xrechnung-report.sarif
+          if-no-files-found: ignore
+          retention-days: 14

@@ -31,20 +31,20 @@ class RunnerCheaterRedTests(unittest.TestCase):
         }
 
     def test_all_accept_cheater_fails_red(self) -> None:
-        """A rubber-stamp validator that accepts everything MUST fail 10/10 cases."""
+        """A rubber-stamp validator that accepts everything MUST fail 13/13 cases."""
         always_accept_xml = lambda _p: KositResult("mock", 200, 0, True, "accept", True, "mock", [], [])
         always_accept_pdf = lambda _p, _e=None: PdfA3Result("mock-pdf", True, [], [], "factur-x.xml", "abc", "/Alternative", True, True, True)
         summary = run_suite(self.repo_root, always_accept_xml, always_accept_pdf, engine_mode="kosit")
         self.assertEqual(summary["status"], "FAIL")
-        self.assertEqual(summary["failed"], 10)
+        self.assertEqual(summary["failed"], 13)
 
     def test_all_reject_cheater_fails_red(self) -> None:
-        """A rubber-stamp validator that rejects everything MUST fail 10/10 cases."""
+        """A rubber-stamp validator that rejects everything MUST fail 13/13 cases."""
         always_reject_xml = lambda _p: KositResult("mock", 406, 1, False, "reject", True, "mock", ["BR-DE-1"], [])
         always_reject_pdf = lambda _p, _e=None: PdfA3Result("mock-pdf", False, ["KIT-PDFA3-AFREL"], [], "factur-x.xml", "abc", "", True, True, True)
         summary = run_suite(self.repo_root, always_reject_xml, always_reject_pdf, engine_mode="kosit")
         self.assertEqual(summary["status"], "FAIL")
-        self.assertEqual(summary["failed"], 10)
+        self.assertEqual(summary["failed"], 13)
 
     def test_wrong_error_code_fails_red(self) -> None:
         """Rejecting with the wrong rule ID MUST fail RED."""

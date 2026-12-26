@@ -1,0 +1,49 @@
+# GitHub Actions CI-Template: JTL-Wawi 2.2 — XRechnung 3.0.2 & ZUGFeRD 2.3 Export-Gate
+#
+# Kopieren nach: .github/workflows/xrechnung-jtl-wawi.yml
+# Hinweis: Nur anonymisierte/synthetische JTL-Ameise-/Exportvorlagen-Dateien committen.
+# Typische JTL-Prüfpunkte: BR-CO-10 (Positions-Rundung), BR-DE-15 (BT-10), BR-DE-18 (#SKONTO# + \n).
+name: JTL-Wawi 2.2 E-Rechnung CI Gate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tests/jtl-exports/**"
+      - ".github/workflows/xrechnung-jtl-wawi.yml"
+  pull_request:
+    paths:
+      - "tests/jtl-exports/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-jtl-wawi-exports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate anonymized JTL-Wawi 2.2 XRechnung / ZUGFeRD exports (offline, zero egress)
+        uses: Liebreich-Software/xrechnung-en16931-action@v1
+        with:
+          files: |
+            tests/jtl-exports/**/*.xml
+            tests/jtl-exports/**/*.pdf
+          profile: "auto"
+          fail-on-error: "true"
+          fail-on-warning: "false"
+          sarif-path: "jtl-wawi-xrechnung-report.sarif"
+          report-path: "jtl-wawi-xrechnung-report.json"
+
+      - name: Upload validation report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jtl-wawi-xrechnung-report
+          path: |
+            jtl-wawi-xrechnung-report.json
+            jtl-wawi-xrechnung-report.sarif
+          if-no-files-found: ignore
+          retention-days: 14

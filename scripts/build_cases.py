@@ -698,6 +698,86 @@ def build_xml_cases() -> Dict[str, Tuple[str, str, str]]:
 """,
     )
 
+    # 11 BR-S-08: TaxableAmount (BT-116) deviates from sum of line net amounts (BT-131) by >= 1.00 EUR
+    inv_11 = BASE_UBL.replace(
+        '<cbc:TaxableAmount currencyID="EUR">200.00</cbc:TaxableAmount>',
+        '<cbc:TaxableAmount currencyID="EUR">205.00</cbc:TaxableAmount>',
+    )
+    cases["11_br_s_08"] = (
+        inv_11,
+        BASE_UBL,
+        """# Testfall 11 — `BR-S-08` (Steuerbemessungsgrundlage `BT-116` weicht von `Σ BT-131` ab)
+
+- **Syntax:** UBL 2.1 (`ubl:Invoice`) · XRechnung 3.0.2
+- **Business Terms:** `BG-23` / `BT-116` (`TaxSubtotal/TaxableAmount`) vs. `Σ BT-131` (`InvoiceLine/LineExtensionAmount`) für Steuerkategorie `S`
+- **Empirisches KoSIT-Verhalten (`v1.6.3`, XRechnung `3.0.2`, Konfiguration `2026-08-31`):**
+  - `invalid.xml` (`BT-116 = 205.00` vs. `BT-131 = 200.00`): `HTTP 406 REJECTED` mit isoliertem Fehler **`BR-S-08`** (`0` weitere Fehler).
+  - *Praxis-Hinweis (gemessen gegen KoSIT `v1.6.3`):* Die EN-16931-Schematron-Prüfung lässt `< 1,00 €` Differenz durch (`199.90` → `HTTP 200`, `200.01` → `HTTP 200`), bricht jedoch exakt ab **`1,00 €`** Abweichung hart ab (`199.00` und `201.00` → `HTTP 406 BR-S-08`).
+  - `valid.xml` (`BT-116 = 200.00`): `HTTP 200 ACCEPTED` (`0` Fehler, `0` Warnungen).
+- **Typische ERP-Ursache:** Dokument-Rabatte/Zuschläge (`BG-20`/`BG-21`, `BT-92`/`BT-99`) oder steuerfreie Versandzeilen werden nicht konsistent in `BG-23` (`TaxSubtotal/TaxableAmount`) berücksichtigt.
+- **Minimaler Fix:** `BT-116` je `(BT-118, BT-119)` exakt als `Σ BT-131 + Σ BT-99 − Σ BT-92` aggregieren. Siehe [`correction.diff`](correction.diff).
+- **Ausführliche Doku:** https://liebreichsoftware.com/tools/de/xrechnung-fehler/
+""",
+    )
+
+    # 12 BR-CO-17 (+ BR-S-09): VAT category tax amount (BT-117) deviates from BT-116 * (BT-119 / 100) by >= 1.00 EUR
+    inv_12 = (
+        BASE_UBL.replace(
+            '<cbc:TaxAmount currencyID="EUR">38.00</cbc:TaxAmount>',
+            '<cbc:TaxAmount currencyID="EUR">39.00</cbc:TaxAmount>',
+        )
+        .replace(
+            '<cbc:TaxInclusiveAmount currencyID="EUR">238.00</cbc:TaxInclusiveAmount>',
+            '<cbc:TaxInclusiveAmount currencyID="EUR">239.00</cbc:TaxInclusiveAmount>',
+        )
+        .replace(
+            '<cbc:PayableAmount currencyID="EUR">238.00</cbc:PayableAmount>',
+            '<cbc:PayableAmount currencyID="EUR">239.00</cbc:PayableAmount>',
+        )
+    )
+    cases["12_br_co_17"] = (
+        inv_12,
+        BASE_UBL,
+        """# Testfall 12 — `BR-CO-17` / `BR-S-09` (Steuerbetrag `BT-117` ≠ `BT-116 × Steuersatz`)
+
+- **Syntax:** UBL 2.1 (`ubl:Invoice`) · XRechnung 3.0.2
+- **Business Terms:** `BG-23` / `BT-117` (`TaxSubtotal/TaxAmount`), `BT-116` (`TaxableAmount`), `BT-119` (`Percent`)
+- **Empirisches KoSIT-Verhalten (`v1.6.3`, XRechnung `3.0.2`, Konfiguration `2026-08-31`):**
+  - `invalid.xml` (`BT-117 = 39.00` bei `200.00 × 19 % = 38.00`, inkl. angepasstem `BT-110`/`BT-112`/`BT-115`): `HTTP 406 REJECTED` mit exakt **`BR-CO-17` + `BR-S-09`** (`0` weitere Fehler).
+  - *Praxis-Hinweis (gemessen gegen KoSIT `v1.6.3`):* Abweichungen unter `1,00 €` (`38.01`..`38.50`) passieren `HTTP 200`; ab **`1,00 €`** (`39.00`) schlagen `BR-CO-17` und `BR-S-09` gemeinsam an.
+  - `valid.xml` (`BT-117 = 38.00`): `HTTP 200 ACCEPTED` (`0` Fehler, `0` Warnungen).
+- **Typische ERP-Ursache:** Summe zeilenweise gerundeter Einzelsteuern oder falscher Misch-Steuersatz wird unkorrigiert als `BT-117` exportiert.
+- **Minimaler Fix:** `BT-117` auf Basis des Kategorie-Nettobetrags `round(BT-116 × BT-119 / 100, 2)` berechnen und `BT-110`/`BT-112`/`BT-115` konsistent nachziehen. Siehe [`correction.diff`](correction.diff).
+- **Ausführliche Doku:** https://liebreichsoftware.com/tools/de/xrechnung-fehler/
+""",
+    )
+
+    # 13 BR-DE-18: #SKONTO# line in BT-20 missing required trailing newline
+    inv_13 = BASE_UBL.replace(
+        "<cbc:Note>Zahlbar innerhalb von 30 Tagen ohne Abzug.</cbc:Note>",
+        "<cbc:Note>#SKONTO#TAGE=14#PROZENT=2.00#</cbc:Note>",
+    )
+    val_13 = BASE_UBL.replace(
+        "<cbc:Note>Zahlbar innerhalb von 30 Tagen ohne Abzug.</cbc:Note>",
+        "<cbc:Note>#SKONTO#TAGE=14#PROZENT=2.00#\n</cbc:Note>",
+    )
+    cases["13_br_de_18_skonto"] = (
+        inv_13,
+        val_13,
+        """# Testfall 13 — `BR-DE-18` (Ungültige `#SKONTO#`-Syntax in `BT-20`)
+
+- **Syntax:** UBL 2.1 (`ubl:Invoice`) · XRechnung 3.0.2
+- **Business Term:** `BT-20` (`cac:PaymentTerms/cbc:Note`)
+- **Empirisches KoSIT-Verhalten (`v1.6.3`, XRechnung `3.0.2`, Konfiguration `2026-08-31`):**
+  - `invalid.xml` (`#SKONTO#TAGE=14#PROZENT=2.00#` **ohne abschließenden Zeilenumbruch `\\n`**): `HTTP 406 REJECTED` mit isoliertem Fehler **`BR-DE-18`** (`0` weitere Fehler).
+  - *Zweite typische Falle (ebenfalls gemessen):* Deutsches Dezimalkomma (`#SKONTO#TAGE=14#PROZENT=2,00#\\n`) → ebenfalls `HTTP 406 REJECTED` (`BR-DE-18`).
+  - `valid.xml` (`#SKONTO#TAGE=14#PROZENT=2.00#\\n` mit Punkt und abschließendem Zeilenumbruch): `HTTP 200 ACCEPTED` (`0` Fehler, `0` Warnungen).
+- **Typische ERP-Ursache:** XML-Formatter/Trim-Logik entfernt den abschließenden Zeilenumbruch in `PaymentTerms/Note` oder gibt den Skonto-Prozentsatz im deutschen Locale mit Komma statt Punkt aus.
+- **Minimaler Fix:** `#SKONTO#`-Zeile exakt mit Dezimalpunkt und abschließendem Zeilenumbruch (`\\n`) schreiben; bei mehreren `PaymentTerms`-Zeilen keine unerlaubten zusätzlichen `cbc:Note`-Knoten erzeugen (`UBL-SR-05`). Siehe [`correction.diff`](correction.diff).
+- **Ausführliche Doku:** https://liebreichsoftware.com/tools/de/xrechnung-fehler/
+""",
+    )
+
     return cases
 
 
@@ -764,7 +844,7 @@ def main() -> None:
         encoding="utf-8",
         newline="\n",
     )
-    print("Generated 3 base fixtures and 10 synthetic acceptance test cases successfully.")
+    print("Generated 3 base fixtures and 13 synthetic acceptance test cases successfully.")
 
 
 if __name__ == "__main__":

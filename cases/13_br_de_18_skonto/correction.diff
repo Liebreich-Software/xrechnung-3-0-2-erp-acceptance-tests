@@ -1,0 +1,12 @@
+--- a/invalid.xml
++++ b/valid.xml
+@@ -61,7 +61,8 @@
+     </cac:PayeeFinancialAccount>
+   </cac:PaymentMeans>
+   <cac:PaymentTerms>
+-    <cbc:Note>#SKONTO#TAGE=14#PROZENT=2.00#</cbc:Note>
++    <cbc:Note>#SKONTO#TAGE=14#PROZENT=2.00#
++</cbc:Note>
+   </cac:PaymentTerms>
+   <cac:TaxTotal>
+     <cbc:TaxAmount currencyID="EUR">38.00</cbc:TaxAmount>

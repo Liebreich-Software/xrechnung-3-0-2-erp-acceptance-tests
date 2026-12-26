@@ -1,0 +1,49 @@
+# GitHub Actions CI-Template: DATEV-Übergabe — ZUGFeRD 2.3 & XRechnung 3.0.2 Vorprüfung
+#
+# Kopieren nach: .github/workflows/datev-zugferd.yml
+# Hinweis: Vorprüfung anonymisierter Musterbelege vor dem Upload in DATEV Unternehmen online.
+# Typische Prüfpunkte: KIT-PDFA3-AFREL (/AFRelationship /Alternative), BR-S-08/BR-CO-17 (BG-23), BR-DE-18 (#SKONTO#).
+name: DATEV ZUGFeRD & XRechnung CI Gate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tests/datev-samples/**"
+      - ".github/workflows/datev-zugferd.yml"
+  pull_request:
+    paths:
+      - "tests/datev-samples/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-datev-samples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate anonymized ZUGFeRD 2.3 PDF/A-3 & XRechnung XML samples (offline, zero egress)
+        uses: Liebreich-Software/xrechnung-en16931-action@v1
+        with:
+          files: |
+            tests/datev-samples/**/*.pdf
+            tests/datev-samples/**/*.xml
+          profile: "auto"
+          fail-on-error: "true"
+          fail-on-warning: "true"
+          sarif-path: "datev-zugferd-report.sarif"
+          report-path: "datev-zugferd-report.json"
+
+      - name: Upload validation report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: datev-zugferd-report
+          path: |
+            datev-zugferd-report.json
+            datev-zugferd-report.sarif
+          if-no-files-found: ignore
+          retention-days: 14

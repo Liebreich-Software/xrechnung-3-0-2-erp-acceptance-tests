@@ -1,6 +1,6 @@
 {
   "suite": "xrechnung-3-0-2-erp-acceptance-tests",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "standard": "XRechnung 3.0.2 / EN 16931-1 / ZUGFeRD 2.3 (Factur-X 1.0 EN 16931)",
   "validatorReference": "Open-Source-KoSIT-Validator v1.6.3 / XRechnung 3.0.2 (Konfiguration 2026-08-31) — unabhängiger privater Anbieter",
   "cases": [
@@ -164,6 +164,54 @@
         "invalidWarnings": []
       },
       "notes": "Isolierter PDF/A-3 Container-Fehler: /AFRelationship fehlt in invalid.pdf, während embedded factur-x.xml in beiden PDFs byte-identisch ist und im KoSIT-Validator (EN16931 CII) HTTP 200 ACCEPTED besteht."
+    },
+    {
+      "id": "11_br_s_08",
+      "rule": "BR-S-08",
+      "businessTerm": "BG-23 / BT-116",
+      "format": "UBL 2.1",
+      "kind": "xml",
+      "invalidFile": "cases/11_br_s_08/invalid.xml",
+      "validFile": "cases/11_br_s_08/valid.xml",
+      "diffFile": "cases/11_br_s_08/correction.diff",
+      "expected": {
+        "invalidMode": "error",
+        "invalidErrors": ["BR-S-08"],
+        "invalidWarnings": []
+      },
+      "notes": "Isolierter Fehler: Steuerbemessungsgrundlage BT-116 (205.00) != Σ BT-131 (200.00) für Kategorie S. Empirisch in KoSIT v1.6.3: < 1,00 EUR Abweichung passiert HTTP 200, >= 1,00 EUR schlägt isoliert mit BR-S-08 fehl."
+    },
+    {
+      "id": "12_br_co_17",
+      "rule": "BR-CO-17",
+      "businessTerm": "BG-23 / BT-117",
+      "format": "UBL 2.1",
+      "kind": "xml",
+      "invalidFile": "cases/12_br_co_17/invalid.xml",
+      "validFile": "cases/12_br_co_17/valid.xml",
+      "diffFile": "cases/12_br_co_17/correction.diff",
+      "expected": {
+        "invalidMode": "error",
+        "invalidErrors": ["BR-CO-17", "BR-S-09"],
+        "invalidWarnings": []
+      },
+      "notes": "Steuerbetrag BT-117 (39.00) != round(200.00 * 19%, 2) = 38.00 (inkl. nachgezogener BT-110/BT-112/BT-115). Empirisch in KoSIT v1.6.3: ab 1,00 EUR Abweichung feuern BR-CO-17 und BR-S-09 gemeinsam."
+    },
+    {
+      "id": "13_br_de_18_skonto",
+      "rule": "BR-DE-18",
+      "businessTerm": "BT-20 (#SKONTO#)",
+      "format": "UBL 2.1",
+      "kind": "xml",
+      "invalidFile": "cases/13_br_de_18_skonto/invalid.xml",
+      "validFile": "cases/13_br_de_18_skonto/valid.xml",
+      "diffFile": "cases/13_br_de_18_skonto/correction.diff",
+      "expected": {
+        "invalidMode": "error",
+        "invalidErrors": ["BR-DE-18"],
+        "invalidWarnings": []
+      },
+      "notes": "Isolierter Fehler: #SKONTO#-Zeile in BT-20 ohne abschließenden Zeilenumbruch ('#SKONTO#TAGE=14#PROZENT=2.00#'). Mit '\\n' -> HTTP 200 ACCEPTED."
     }
   ]
 }

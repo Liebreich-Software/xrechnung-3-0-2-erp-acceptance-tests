@@ -1,6 +1,6 @@
-Suite:   xrechnung-3-0-2-erp-acceptance-tests v1.0.0
+Suite:   xrechnung-3-0-2-erp-acceptance-tests v1.1.0
 Engine:  kosit
-Status:  PASS (10/10 PASS, 0 FAIL)
+Status:  PASS (13/13 PASS, 0 FAIL)
 ------------------------------------------------------------------------------------------------
 CASE                     | STATUS | INVALID RESULT                       | VALID RESULT
 ------------------------------------------------------------------------------------------------
@@ -14,4 +14,7 @@ CASE                     | STATUS | INVALID RESULT                       | VALID
 08_peppol_en16931_r008   | PASS   | HTTP 406 reject err=['PEPPOL-EN16931-R008'] warn=[] | HTTP 200 accept err=[] warn=[]
 09_bt_10_cii             | PASS   | HTTP 406 reject err=['BR-DE-15'] warn=[] | HTTP 200 accept err=[] warn=[]
 10_zugferd_pdfa3         | PASS   | accepted=False err=['KIT-PDFA3-AFREL'] af=NONE | accepted=True af=/Alternative xml=HTTP 200 accept
+11_br_s_08               | PASS   | HTTP 406 reject err=['BR-S-08'] warn=[] | HTTP 200 accept err=[] warn=[]
+12_br_co_17              | PASS   | HTTP 406 reject err=['BR-CO-17', 'BR-S-09'] warn=[] | HTTP 200 accept err=[] warn=[]
+13_br_de_18_skonto       | PASS   | HTTP 406 reject err=['BR-DE-18'] warn=[] | HTTP 200 accept err=[] warn=[]
 ------------------------------------------------------------------------------------------------

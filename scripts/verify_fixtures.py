@@ -38,8 +38,8 @@ def verify_unified_diff(invalid_text: str, valid_text: str, diff_path: Path) -> 
 def main() -> int:
     errors: list[str] = []
     expected_doc = json.loads((REPO_ROOT / "expected-results.json").read_text(encoding="utf-8"))
-    if len(expected_doc["cases"]) != 10:
-        errors.append(f"Expected 10 cases, found {len(expected_doc['cases'])}")
+    if len(expected_doc["cases"]) != 13:
+        errors.append(f"Expected 13 cases, found {len(expected_doc['cases'])}")
 
     for case in expected_doc["cases"]:
         inv_path = REPO_ROOT / case["invalidFile"]
@@ -110,7 +110,7 @@ def main() -> int:
             print(f"FAIL: {e}", file=sys.stderr)
         return 1
 
-    print("verify_fixtures: PASS (10/10 cases, diffs, PDF/A-3 XML parity, synthetic markers, compliance & ad-free ticket verified).")
+    print("verify_fixtures: PASS (13/13 cases, diffs, PDF/A-3 XML parity, synthetic markers, compliance & ad-free ticket verified).")
     return 0
 
 

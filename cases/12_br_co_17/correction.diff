@@ -1,0 +1,26 @@
+--- a/invalid.xml
++++ b/valid.xml
+@@ -64,10 +64,10 @@
+     <cbc:Note>Zahlbar innerhalb von 30 Tagen ohne Abzug.</cbc:Note>
+   </cac:PaymentTerms>
+   <cac:TaxTotal>
+-    <cbc:TaxAmount currencyID="EUR">39.00</cbc:TaxAmount>
++    <cbc:TaxAmount currencyID="EUR">38.00</cbc:TaxAmount>
+     <cac:TaxSubtotal>
+       <cbc:TaxableAmount currencyID="EUR">200.00</cbc:TaxableAmount>
+-      <cbc:TaxAmount currencyID="EUR">39.00</cbc:TaxAmount>
++      <cbc:TaxAmount currencyID="EUR">38.00</cbc:TaxAmount>
+       <cac:TaxCategory>
+         <cbc:ID>S</cbc:ID>
+         <cbc:Percent>19.00</cbc:Percent>
+@@ -80,8 +80,8 @@
+   <cac:LegalMonetaryTotal>
+     <cbc:LineExtensionAmount currencyID="EUR">200.00</cbc:LineExtensionAmount>
+     <cbc:TaxExclusiveAmount currencyID="EUR">200.00</cbc:TaxExclusiveAmount>
+-    <cbc:TaxInclusiveAmount currencyID="EUR">239.00</cbc:TaxInclusiveAmount>
+-    <cbc:PayableAmount currencyID="EUR">239.00</cbc:PayableAmount>
++    <cbc:TaxInclusiveAmount currencyID="EUR">238.00</cbc:TaxInclusiveAmount>
++    <cbc:PayableAmount currencyID="EUR">238.00</cbc:PayableAmount>
+   </cac:LegalMonetaryTotal>
+   <cac:InvoiceLine>
+     <cbc:ID>1</cbc:ID>
