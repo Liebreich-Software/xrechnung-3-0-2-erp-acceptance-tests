@@ -6,6 +6,27 @@
 
 ---
 
+## 1-Befehl-Test: Erst die Prüfkette testen, dann Ihren eigenen Export
+
+> **Erst die Prüfkette testen (`cases/06_br_co_10` muss rot schlagen, korrigierte Datei grün), dann Ihren eigenen Export — lokal, 0 Upload.**
+
+```bash
+# 10 synthetische Paare komplett lokal prüfen (Python 3, 0 Netzwerkzugriff, 0 Upload)
+git clone https://github.com/Liebreich-Software/xrechnung-3-0-2-erp-acceptance-tests.git && cd xrechnung-3-0-2-erp-acceptance-tests && ./run-tests.sh --engine preflight
+```
+
+Einzelprobe des `BR-CO-10`-Summenfehlers (`199.99` statt `200.00 €`) ohne Python mit der Zero-Dep-CLI:
+
+```bash
+npx -y github:Liebreich-Software/xrechnung-cli cases/06_br_co_10/invalid.xml   # erwartet: Exit 1 (ROT: BR-CO-10, BR-S-08)
+npx -y github:Liebreich-Software/xrechnung-cli cases/06_br_co_10/valid.xml     # erwartet: Exit 0 (GRÜN: 0 Fehler)
+npx -y github:Liebreich-Software/xrechnung-cli /pfad/zu/eigenem-export.xml     # eigener anonymisierter Export — lokal, 0 Upload
+```
+
+Bleiben eigene Exportvarianten nach dem Test rot? → [ERP-E-Rechnungs-Regressionstest (bis zu 5 anonymisierte Musterdateien, 390 € Endpreis gemäß § 19 UStG)](https://liebreichsoftware.com/de/erp-erechnung-regressionstest/?src=erp-test). *Keine echten Kundenrechnungen in öffentliche Issues, PRs oder CI-Logs laden.*
+
+---
+
 ## Die 10 verifizierten Testfälle (`expected-results.json`)
 
 | # | Fall-ID | Regel / Code | Feld (BT / BG) | Format | Empirisches Ergebnis `invalid` (KoSIT `v1.6.3` / PDF/A-3) | Ergebnis `valid` | Fehler-Doku |
@@ -64,7 +85,7 @@ Details zu Offline-Installation, Pinned-Hashes und CI-Integration stehen in:
 
 ```yaml
 - name: Validate exported XRechnung / ZUGFeRD invoices
-  uses: Liebreich-Software/xrechnung-en16931-action@v1.2.0
+  uses: Liebreich-Software/xrechnung-en16931-action@v1.2.2
   with:
     files: "exports/**/*.xml"
 ```
@@ -82,7 +103,7 @@ Details zu Offline-Installation, Pinned-Hashes und CI-Integration stehen in:
 
 Wenn Sie diese 10 Referenzfälle auf **bis zu 5 eigene anonymisierte ERP-Exportdateien** (XRechnung UBL/CII oder ZUGFeRD-PDF) übertragen möchten — inklusive Fehlercluster-Analyse gegen den Open-Source-KoSIT-Validator v1.6.3 (XRechnung 3.0.2), korrigierter Referenz-XMLs (`0` Fehler, SHA-256-Hash) und einer direkt eincheckbaren Zero-Egress-CI-Check-Datei ohne System- oder Quellcode-Zugang (48h-Abnahme-Garantie, `390 € Endpreis · Kauf auf Rechnung · heute 0 € fällig` gemäß § 19 UStG):
 
-→ [ERP-E-Rechnungs-Regressionstest ansehen](https://liebreichsoftware.com/de/erp-erechnung-regressionstest/)
+→ [ERP-E-Rechnungs-Regressionstest ansehen](https://liebreichsoftware.com/de/erp-erechnung-regressionstest/?src=erp-test)
 
 ---
 
@@ -102,5 +123,5 @@ Wenn Sie diese 10 Referenzfälle auf **bis zu 5 eigene anonymisierte ERP-Exportd
 - **Werbefreies 1-Seiten-Mandanten-Merkblatt (A4 / PDF für Steuerkanzleien, 0 Preise):** https://liebreichsoftware.com/de/mandanten-merkblatt-erechnung-2027/
 - **KoSIT-Validator-Prüfbericht (XRechnung 3.0.2, 3 Prüfläufe im Server-RAM DE bis 6 MB PDF / 2 MB XML, 19 € Endpreis gemäß § 19 UStG):** https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/#kosit-bridge-title
 - **Technische Einzelfehler-Diagnose (ohne Originalrechnung, 0 Upload, 19 € Endpreis gemäß § 19 UStG):** https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/#diagnose-ohne-rechnung
-- **E-Rechnungs-Regressionstest für ERP-Exporter (bis zu 5 anonymisierte Exportdateien + CI-Pipeline, 390 € Endpreis · Kauf auf Rechnung · heute 0 € fällig, gemäß § 19 UStG):** https://liebreichsoftware.com/de/erp-erechnung-regressionstest/
+- **E-Rechnungs-Regressionstest für ERP-Exporter (bis zu 5 anonymisierte Exportdateien + CI-Pipeline, 390 € Endpreis · Kauf auf Rechnung · heute 0 € fällig, gemäß § 19 UStG):** https://liebreichsoftware.com/de/erp-erechnung-regressionstest/?src=erp-test
 - **48h-Fixpaket (bis zu 5 anonymisierte Musterdateien, CI-Check, 30 Tage Regression-Check, Stripe oder B2B-Rechnung, 390 € Endpreis gemäß § 19 UStG):** https://liebreichsoftware.com/de/e-rechnung-48h-fix/
