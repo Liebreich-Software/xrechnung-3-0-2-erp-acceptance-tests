@@ -58,3 +58,15 @@ Ergebnis:                      [ ] Technisch freigegeben   [ ] Nachbesserung erf
 ## Lizenz
 
 Diese Checkliste steht wie alle Testfälle unter [`CC0-1.0`](LICENSES/CC0-1.0.txt) (gemeinfrei — frei nutzbar, kopierbar und anpassbar in Kanzlei-Leitfäden, Lastenheften und internen ERP-Abnahmen).
+
+---
+
+## Optional: XRechnung abgelehnt? (1-Befehl-Gegenprobe & Einzelfehler-Diagnose)
+
+```text
+# Ausgeführter Lauf gegen Open-Source-KoSIT v1.6.3 (XRechnung 3.0.2):
+cases/06_br_co_10/invalid.xml  (BT-131 = 199.99 vs. BT-106 = 200.00) -> HTTP 406 REJECTED ['BR-CO-10']
+cases/06_br_co_10/valid.xml    (BT-131 = 200.00 == BT-106 = 200.00) -> HTTP 200 ACCEPTED (0 err, 0 warn)
+```
+
+- **Kein Upload der Originalrechnung nötig:** [19 € Einzelfehler-Diagnose starten (`BR-CO-10` vorausgefüllt · Endpreis nach § 19 UStG)](https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/?code=BR-CO-10&src=oss-br-co-10#diagnose-ohne-rechnung) *(freiwillige Zusatzleistung — die Checkliste selbst bleibt 100 % herstellerneutral).*
