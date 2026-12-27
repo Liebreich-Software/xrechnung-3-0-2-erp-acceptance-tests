@@ -84,6 +84,7 @@ Details zu Offline-Installation, Pinned-Hashes und CI-Integration stehen in:
 - [`docs/synthetic-data.md`](docs/synthetic-data.md)
 - [`docs/erp-mapping.md`](docs/erp-mapping.md)
 - [`SUPPORT_TICKET_TEMPLATE.md`](SUPPORT_TICKET_TEMPLATE.md) *(100 % werbefreie Copy-Paste-Vorlagen DE/EN)*
+- [`ACCEPTANCE_CHECKLIST_DE.md`](ACCEPTANCE_CHECKLIST_DE.md) *(herstellerneutrale Kanzlei-/CFO-Abnahmevorlage mit `BR-CO-10` 1-Cent-Negativkontrolle, `CC0-1.0`)*
 
 ---
 
