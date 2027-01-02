@@ -111,7 +111,7 @@ Minimal-Snippet:
 **Weitere kostenlose Developer-Installationswege:**
 - **Homebrew (macOS/Linux):** `brew install Liebreich-Software/tap/xrechnung-cli` ([`Liebreich-Software/homebrew-tap`](https://github.com/Liebreich-Software/homebrew-tap))
 - **Python SDK (`PyPI`):** `pip install liebreich` (`v1.1.8`)
-- **MCP Server (`npm` / Official MCP Registry):** `npx -y liebreich-mcp-compliance@1.4.8` · `com.liebreichsoftware/xrechnung-zugferd-en16931-validator` (`1.4.7`) / `com.liebreichsoftware/compliance` (`1.4.8`)
+- **MCP Server (`npm` / Official MCP Registry):** `npx -y liebreich-mcp-compliance@1.6.2` · `com.liebreichsoftware/compliance` (`1.6.2`) / `com.liebreichsoftware/compliance` (`1.4.8`)
 
 ---
 
@@ -148,3 +148,4 @@ Wenn Sie diese 13 Referenzfälle auf **bis zu 5 eigene anonymisierte ERP-Exportd
 - **Technische Einzelfehler-Diagnose (ohne Originalrechnung, 0 Upload, 19 € Endpreis gemäß § 19 UStG):** https://liebreichsoftware.com/tools/de/xrechnung-zugferd-pruefen/#diagnose-ohne-rechnung
 - **E-Rechnungs-Regressionstest für ERP-Exporter (bis zu 5 anonymisierte Exportdateien + CI-Pipeline, 390 € Endpreis · Kauf auf Rechnung · heute 0 € fällig, gemäß § 19 UStG):** https://liebreichsoftware.com/de/erp-erechnung-regressionstest/?src=erp-test
 - **48h-Fixpaket (bis zu 5 anonymisierte Musterdateien, CI-Check, 30 Tage Regression-Check, Stripe oder B2B-Rechnung, 390 € Endpreis gemäß § 19 UStG):** https://liebreichsoftware.com/de/e-rechnung-48h-fix/
+- **Empirische KoSIT v1.6.3 Validator-Benchmark-Studie (`XPTY0004` & Blindspots):** [liebreichsoftware.com/studien/kosit-xrechnung-2027-validator-benchmark/](https://liebreichsoftware.com/studien/kosit-xrechnung-2027-validator-benchmark/)
