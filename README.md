@@ -111,7 +111,7 @@ Minimal-Snippet:
 **Weitere kostenlose Developer-Installationswege:**
 - **Homebrew (macOS/Linux):** `brew install Liebreich-Software/tap/xrechnung-cli` ([`Liebreich-Software/homebrew-tap`](https://github.com/Liebreich-Software/homebrew-tap))
 - **Python SDK (`PyPI`):** `pip install liebreich` (`v1.1.8`)
-- **MCP Server (`npm` / Official MCP Registry):** `npx -y liebreich-mcp-compliance@1.6.2` · `com.liebreichsoftware/compliance` (`1.6.2`) / `com.liebreichsoftware/compliance` (`1.4.8`)
+- **MCP Server (`npm` / Official MCP Registry):** `npx -y liebreich-mcp-compliance@1.6.2` · `com.liebreichsoftware/compliance` (`1.6.2`)
 
 ---
 
